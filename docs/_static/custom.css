@@ -8,14 +8,25 @@ div.math, .math {
 .wy-side-nav-search,
 .wy-side-nav-search.fixed {
     background: #F4F8FC;
-    padding: 14px 14px 12px;
+    padding: 16px 14px;
 }
+/* the theme wraps the logo in an inline anchor, whose line box adds stray
+   space under the image; block + zero line-height removes it so the logo
+   sits centred between the top of the block and the search box */
+.wy-side-nav-search > a,
+.wy-side-nav-search > a.icon {
+    display: block;
+    line-height: 0;
+    margin: 0;
+    padding: 0;
+}
+.wy-side-nav-search div[role="search"] { margin-top: 16px; }
 .wy-side-nav-search > a.icon img.logo,
 .wy-side-nav-search a img.logo {
     display: block;
     width: 100%;
     max-width: 100%;
-    margin: 0 auto 14px;
+    margin: 0 auto;
     padding: 0;
     background: none;
     user-select: none;
