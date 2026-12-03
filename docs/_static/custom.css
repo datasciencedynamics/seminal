@@ -4,15 +4,20 @@ div.math, .math {
     overflow-y: hidden;
 }
 
-/* Page logo: not selectable, not draggable */
-img.seminal-logo {
-    display: block;
-    margin-bottom: 1em;
+/* Sidebar logo: fills the search panel, not selectable, not draggable */
+.wy-side-nav-search > a.icon img.logo,
+.wy-side-nav-search a img.logo {
+    width: 100%;
+    max-width: 210px;
+    margin: 2px auto 6px;
+    padding: 0;
+    background: none;
     user-select: none;
     -webkit-user-select: none;
     -webkit-user-drag: none;
     -webkit-touch-callout: none;
 }
+.wy-side-nav-search { padding-top: 10px; }
 
 /* Images that should not be clicked, dragged or saved */
 .no-click img {
