@@ -7,7 +7,7 @@ div.math, .math {
 /* The whole sidebar search area is white, so the logo keeps its own colours */
 .wy-side-nav-search,
 .wy-side-nav-search.fixed {
-    background: #ffffff;
+    background: #F4F8FC;
     padding: 14px 14px 12px;
 }
 .wy-side-nav-search > a.icon img.logo,
@@ -25,7 +25,7 @@ div.math, .math {
 }
 /* search box and version text need to read on white */
 .wy-side-nav-search input[type="text"] {
-    background: #f4f6f9;
+    background: #ffffff;
     border: 1px solid #d5dce4;
     color: #333333;
     box-shadow: none;
