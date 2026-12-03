@@ -14,8 +14,8 @@ div.math, .math {
 .wy-side-nav-search a img.logo {
     display: block;
     width: 100%;
-    max-width: 230px;
-    margin: 0 auto 12px;
+    max-width: 100%;
+    margin: 0 auto 14px;
     padding: 0;
     background: none;
     user-select: none;
