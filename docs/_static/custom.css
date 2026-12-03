@@ -4,23 +4,35 @@ div.math, .math {
     overflow-y: hidden;
 }
 
-/* Sidebar logo: the original colours on a white panel, not selectable,
-   not draggable */
+/* The whole sidebar search area is white, so the logo keeps its own colours */
+.wy-side-nav-search,
+.wy-side-nav-search.fixed {
+    background: #ffffff;
+    padding: 14px 14px 12px;
+}
 .wy-side-nav-search > a.icon img.logo,
 .wy-side-nav-search a img.logo {
     display: block;
     width: 100%;
     max-width: 230px;
-    margin: 0 auto 10px;
-    padding: 10px 14px;
-    background: #ffffff;
-    border-radius: 6px;
+    margin: 0 auto 12px;
+    padding: 0;
+    background: none;
     user-select: none;
     -webkit-user-select: none;
     -webkit-user-drag: none;
     -webkit-touch-callout: none;
 }
-.wy-side-nav-search { padding-top: 12px; }
+/* search box and version text need to read on white */
+.wy-side-nav-search input[type="text"] {
+    background: #f4f6f9;
+    border: 1px solid #d5dce4;
+    color: #333333;
+    box-shadow: none;
+}
+.wy-side-nav-search input[type="text"]::placeholder { color: #8a939f; }
+.wy-side-nav-search > div.version,
+.wy-side-nav-search .version { color: #6b7684; }
 
 /* Images that should not be clicked, dragged or saved */
 .no-click img {
