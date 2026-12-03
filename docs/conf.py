@@ -58,9 +58,9 @@ html_css_files = ["custom.css"]
 html_show_sourcelink = False
 html_copy_source = False
 html_title = f"seminal {release}"
-# The logo sits at the top of the sidebar, which the RTD theme paints dark
-# blue, so the white variant is used there and the project name is hidden.
-html_logo = "_static/seminal_logo_white.svg"
+# The logo sits at the top of the sidebar on a white panel (see custom.css),
+# so it keeps its own colours; the project name is hidden behind it.
+html_logo = "_static/seminal_logo.svg"
 html_theme_options = {
     "navigation_depth": 3,
     "collapse_navigation": False,
