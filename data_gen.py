@@ -30,6 +30,13 @@ app = typer.Typer(add_completion=False)
 DATAVERSE = "https://dataverse.harvard.edu"
 DATASET_DOI = "doi:10.7910/DVN/EQFMCM"
 RAW_NAME = "FSH_DeI_Data_WJMH.xlsx"
+# Dataverse can refuse CI runners (HTTP 403), so a verbatim copy of the CC0
+# deposit is attached to the GitHub release as a fallback, checked by sha256.
+TRADEWELL_MIRROR = (
+    "https://github.com/datasciencedynamics/seminal/releases/download/"
+    "v0.0.1a1/FSH_DeI_Data_WJMH.xlsx"
+)
+TRADEWELL_SHA256 = "a731e64e8a92ff189474c2641e78c507fc6a7958c84d21ca07bc0c1b9aac26f0"
 
 # Sheet -> what it holds (see the Key sheet for column definitions)
 SHEETS = {
@@ -92,7 +99,16 @@ def fetch_tradewell(out_dir: Path, csv: bool, overwrite: bool, from_file: Path |
         xlsx_path.write_bytes(content)
     else:
         typer.echo(f"fetch  {DATASET_DOI} -> {RAW_NAME}")
-        content = fetch_xlsx()
+        try:
+            content = fetch_xlsx()
+        except requests.RequestException as exc:
+            typer.echo(f"       failed ({exc}); trying {TRADEWELL_MIRROR}")
+            resp = requests.get(TRADEWELL_MIRROR, headers=HEADERS, timeout=120)
+            resp.raise_for_status()
+            content = resp.content
+            digest = hashlib.sha256(content).hexdigest()
+            if digest != TRADEWELL_SHA256:
+                raise RuntimeError(f"sha256 mismatch for {RAW_NAME}: {digest}")
         xlsx_path.write_bytes(content)
 
     for sheet, desc in SHEETS.items():
