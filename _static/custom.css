@@ -1,0 +1,78 @@
+/* Wide display equations scroll inside their box instead of overflowing the page */
+div.math, .math {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* The whole sidebar search area is white, so the logo keeps its own colours */
+.wy-side-nav-search,
+.wy-side-nav-search.fixed {
+    background: #F4F8FC;
+    padding: 16px 14px;
+}
+/* the theme wraps the logo in an inline anchor, whose line box adds stray
+   space under the image; block + zero line-height removes it so the logo
+   sits centred between the top of the block and the search box */
+.wy-side-nav-search > a,
+.wy-side-nav-search > a.icon {
+    display: block;
+    line-height: 0;
+    margin: 0;
+    padding: 0;
+}
+.wy-side-nav-search div[role="search"] { margin-top: 16px; }
+.wy-side-nav-search > a.icon img.logo,
+.wy-side-nav-search a img.logo {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    background: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+}
+/* search box and version text need to read on white */
+.wy-side-nav-search input[type="text"] {
+    background: #ffffff;
+    border: 1px solid #d5dce4;
+    color: #333333;
+    box-shadow: none;
+}
+.wy-side-nav-search input[type="text"]::placeholder { color: #8a939f; }
+.wy-side-nav-search > div.version,
+.wy-side-nav-search .version { color: #6b7684; }
+
+/* Images that should not be clicked, dragged or saved */
+.no-click img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Notebook output tables (pandas DataFrames): scroll instead of overflowing the
+   content column; the RTD theme only wraps its own tables. */
+.cell_output .output.text_html,
+.cell_output .output.text_plain {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.cell_output table.dataframe {
+  font-size: 0.85em;
+  white-space: nowrap;
+  border-collapse: collapse;
+}
+.cell_output table.dataframe th,
+.cell_output table.dataframe td {
+  padding: 2px 8px;
+}
+.cell_output table.dataframe thead th {
+  text-align: right;
+}
+
+/* Columns added by add_semen_percentile_cols, on the semen page */
+.added-col, td:has(> .added-col) {
+  background-color: #e8f1fb;
+}
